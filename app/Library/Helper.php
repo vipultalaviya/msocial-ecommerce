@@ -1,0 +1,9 @@
+<?php
+
+namespace App\Library;
+
+class Helper 
+{
+	const ERROR_CODE = 422, SUCCESS_CODE = 200, UNAUTHORIZED = 401, FORBIDDEN = 403, NOTFOUND = 404, SERVERERROR = 500, CREATE_CODE = 201;
+}
+
