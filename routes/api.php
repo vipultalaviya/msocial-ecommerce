@@ -22,6 +22,8 @@ Route::group(['namespace' => 'Api\V1','prefix' => 'v1'], function () {
     Route::post('app-version', 'CommonController@appVersion');
     Route::get('banners', 'CommonController@banners');
     Route::get('categories', 'CommonController@categories');
+    Route::post('products', 'CommonController@products');
+    Route::post('product', 'CommonController@product');
 
     Route::post('login', 'LoginController@login');
     Route::post('register', 'LoginController@register');
@@ -29,7 +31,15 @@ Route::group(['namespace' => 'Api\V1','prefix' => 'v1'], function () {
     Route::group(['middleware' => 'userAuth'], function() {
 		Route::get('logout', 'UserController@logout');
 		Route::get('profile', 'UserController@index');
-		Route::post('profile/update', 'UserController@profileUpdate');
+		Route::post('profile-update', 'UserController@profileUpdate');
+
+        Route::get('addresses', 'UserController@addresses');
+        Route::post('address/create', 'UserController@addressCreate');
+        Route::post('address/view', 'UserController@address');
+        Route::post('address/update', 'UserController@addressUpdate');
+        Route::post('address/delete', 'UserController@deleteAddress');
+        Route::post('address/default', 'UserController@selectDefaultAddress');
+
 	});
 
 });

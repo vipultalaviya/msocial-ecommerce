@@ -39,8 +39,8 @@ class ProductController extends Controller
             'categoryId' => 'required|exists:categories,id',
             'chart' => 'required|image',
             'description' => 'required',
-            'meta_keyword' => 'required',
-            'meta_description' => 'required',
+            // 'meta_keyword' => 'required',
+            // 'meta_description' => 'required',
         ]);
 
         $lastId = (Product::latest()->first() ? Product::latest()->first()->id : 1);
@@ -52,13 +52,12 @@ class ProductController extends Controller
             'slug' => trim(str_slug($request->get('name')).date('YmdHis').$lastId),
             'category_id' => $request->get('categoryId'),
             'description' => $request->get('description'),
-            'meta_keyword' => $request->get('meta_keyword'),
-            'meta_description' => $request->get('meta_description'),
+            'meta_keyword' => $request->get('meta_keyword') ?: NULL,
+            'meta_description' => $request->get('meta_description') ?: NULL,
             'chart' => $this->storeImage($request, str_slug($request->get('name')), "products/chart-images", "chart"),
         ]);
 
-        dd("product done");
-        // return redirect(route('admin.product.variationInsert', ['id' => $product->id]))->with('success','Product has been inserted successfully.');        
+        return redirect(route('admin.product.variationInsert', ['id' => $product->id]))->with('success','Product has been inserted successfully.');        
     }
 
     public function edit($id)
@@ -87,8 +86,8 @@ class ProductController extends Controller
             'categoryId' => 'nullable|exists:categories,id',
             'chart' => 'nullable|image',
             'description' => 'required',
-            'meta_keyword' => 'required',
-            'meta_description' => 'required',
+            // 'meta_keyword' => 'required',
+            // 'meta_description' => 'required',
         ]);
 
         if($request->get('categoryId')) {
@@ -102,8 +101,8 @@ class ProductController extends Controller
         
         $product->name = trim($request->get('name'));
         $product->hsn_code = $request->get('hsn_code');
-        $product->meta_keyword = $request->get('meta_keyword');
-        $product->meta_description = $request->get('meta_description');
+        $product->meta_keyword = $request->get('meta_keyword') ?: NULL;
+        $product->meta_description = $request->get('meta_description') ?: NULL;
         $product->description = $request->get('description');
         $product->save();
 

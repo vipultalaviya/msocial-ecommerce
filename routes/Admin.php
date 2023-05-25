@@ -65,6 +65,8 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'control-panel', 'as' => 'admi
         Route::get('banners/{id}/edit', 'BannerController@edit')->name('banner.edit');
         Route::post('banners/{id}/update', 'BannerController@update')->name('banner.update');
         Route::get('banners/{id}/delete', 'BannerController@delete')->name('banner.delete');
+
+        Route::get('users','DashboardController@users')->name('users');
         
     });
 });

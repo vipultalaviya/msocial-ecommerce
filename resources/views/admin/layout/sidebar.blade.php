@@ -75,10 +75,15 @@
             <div data-i18n="Analytics">Dashboard</div>
             </a>
         </li>
-
+        <li class="menu-item {{ (request()->is('control-panel/users') || request()->is('/')) ? 'open' : '' }}">
+            <a href="{{ route('admin.users') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-user"></i>
+                <div data-i18n="users">Users</div>
+            </a>
+        </li>
         <li class="menu-item {{ (request()->is('control-panel/banners') || request()->is('control-panel/banners/add')  ) ? 'open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class='menu-icon tf-icons bx bx-gift' ></i> <div data-i18n="Layouts">Banner</div>
+                <i class='menu-icon tf-icons bx bx-image' ></i> <div data-i18n="Layouts">Banner</div>
             </a>
 
             <ul class="menu-sub">
@@ -97,7 +102,7 @@
 
         <li class="menu-item {{ (request()->is('control-panel/categories') || request()->is('control-panel/categories/add')  ) ? 'open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class='menu-icon tf-icons bx bx-gift' ></i> <div data-i18n="Layouts">Category</div>
+                <i class='menu-icon tf-icons bx bx-category' ></i> <div data-i18n="Layouts">Category</div>
             </a>
 
             <ul class="menu-sub">
@@ -116,7 +121,7 @@
 
         <li class="menu-item {{ (request()->is('control-panel/sizes') || request()->is('control-panel/sizes/add')  ) ? 'open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class='menu-icon tf-icons bx bx-gift' ></i> <div data-i18n="Layouts">Size</div>
+                <i class='menu-icon tf-icons bx bx-list-ul' ></i> <div data-i18n="Layouts">Size</div>
             </a>
 
             <ul class="menu-sub">
@@ -135,7 +140,7 @@
 
         <li class="menu-item {{ (request()->is('control-panel/colors') || request()->is('control-panel/colors/add')  ) ? 'open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class='menu-icon tf-icons bx bx-gift' ></i> <div data-i18n="Layouts">Color</div>
+                <i class='menu-icon tf-icons bx bx-color-fill' ></i> <div data-i18n="Layouts">Color</div>
             </a>
 
             <ul class="menu-sub">
@@ -154,7 +159,7 @@
 
         <li class="menu-item {{ (request()->is('control-panel/products') || request()->is('control-panel/products/add')  ) ? 'open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class='menu-icon tf-icons bx bx-gift' ></i> <div data-i18n="Layouts">Product</div>
+                <i class='menu-icon tf-icons bx bxl-product-hunt' ></i> <div data-i18n="Layouts">Product</div>
             </a>
 
             <ul class="menu-sub">

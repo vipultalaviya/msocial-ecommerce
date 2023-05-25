@@ -71,7 +71,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 col-form-label" for="basic-default-name">Meta Description</label>
                         <div class="col-sm-10">
-                            <textarea name="meta_description" class="form-control required" required placeholder="Enter Meta Description">{{ $product->meta_description ?: old('meta_description') }}</textarea>
+                            <textarea name="meta_description" class="form-control" placeholder="Enter Meta Description">{{ $product->meta_description ?: old('meta_description') }}</textarea>
                             @if ($errors->has('meta_description'))
                                 <span class="text-danger">{{ $errors->first('meta_description') }}</span>
                             @endif

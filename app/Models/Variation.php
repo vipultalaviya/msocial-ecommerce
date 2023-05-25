@@ -17,6 +17,7 @@ class Variation extends Model
         'images',
         'price',
         'purchase_price',
+        'discount',
         'qty',
     ];
 

@@ -25,14 +25,14 @@
                         <label class="col-sm-2 col-form-label" for="basic-default-name">Main Category</label>
                         <div class="col-sm-10">
                             <select data-placeholder="Select a type..."
-                                class="select-results-color form-control category" name="parent_id">
+                                class="select-results-color form-control category" name="categoryId">
                                 <option value="">-- Select Main Category --</option>
                                 @foreach($categories as $category)
                                 <option value="{{ $category->id }}">{{ $category->name }}</option>
                                 @endforeach
                             </select>
-                            @if ($errors->has('parent_id'))
-                                <span class="text-danger">{{ $errors->first('parent_id') }}</span>
+                            @if ($errors->has('categoryId'))
+                                <span class="text-danger">{{ $errors->first('categoryId') }}</span>
                             @endif
                         </div>
                     </div>
@@ -60,7 +60,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 col-form-label" for="basic-default-name">Meta Description</label>
                         <div class="col-sm-10">
-                            <textarea name="meta_description" class="form-control required" required placeholder="Enter Meta Description">{{ old('meta_description') }}</textarea>
+                            <textarea name="meta_description" class="form-control" placeholder="Enter Meta Description">{{ old('meta_description') }}</textarea>
                             @if ($errors->has('meta_description'))
                                 <span class="text-danger">{{ $errors->first('meta_description') }}</span>
                             @endif
@@ -70,7 +70,7 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 col-form-label" for="basic-default-name">Description</label>
                         <div class="col-sm-10">
-                            <textarea name="description" id="editor" rows="4" cols="4" class="form-control required" data-placeholder="Enter Product Details" required>{{ old('description') }}</textarea>
+                            <textarea name="description" id="editor" rows="4" cols="4" class="form-control required ckeditor" data-placeholder="Enter Product Details" required>{{ old('description') }}</textarea>
                             @if ($errors->has('description'))
                                 <span class="text-danger">{{ $errors->first('description') }}</span>
                             @endif
@@ -112,7 +112,12 @@
 </div>
 @endsection
 @section('js')
+<script src="//cdn.ckeditor.com/4.14.1/standard/ckeditor.js"></script>
 <script type="text/javascript">
+    $(document).ready(function() {
+        $('.ckeditor').ckeditor();
+    });
+
     $('body').on('change', '.category', function () {
         var id = $(this).val();
         if (id) {

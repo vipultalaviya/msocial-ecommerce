@@ -94,9 +94,19 @@
                     <div class="row mb-3">
                         <label class="col-sm-2 col-form-label" for="basic-default-name">Quantity</label>
                         <div class="col-sm-10">
-                            <input type="number" name="qty" placeholder="Enter Quantity" class="form-control" required pattern="[0-9]" min="0" value="{{ $variation->qty ?: ('qty') }}">
+                            <input type="number" name="qty" placeholder="Enter Quantity" class="form-control" required pattern="[0-9]" min="0" value="{{ $variation->qty ?: old('qty') }}">
                             @if ($errors->has('qty'))
                                 <span class="text-danger">{{ $errors->first('qty') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="basic-default-name">Discount(%)</label>
+                        <div class="col-sm-10">
+                            <input type="number" name="discount" placeholder="Enter Discount" class="form-control" required pattern="[0-9]" min="0" value="{{ $variation->discount ?: old('discount') }}">
+                            @if ($errors->has('discount'))
+                                <span class="text-danger">{{ $errors->first('discount') }}</span>
                             @endif
                         </div>
                     </div>

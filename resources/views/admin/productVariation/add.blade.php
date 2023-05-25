@@ -88,6 +88,16 @@
                     </div>
 
                     <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="basic-default-name">Discount</label>
+                        <div class="col-sm-10">
+                            <input type="number" name="discount" placeholder="Enter Discount" class="form-control" required pattern="[0-9]" min="0">
+                            @if ($errors->has('discount'))
+                                <span class="text-danger">{{ $errors->first('discount') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
                         <label class="col-sm-2 col-form-label" for="basic-default-name">Image</label>
                         <div class="col-sm-10">
                             <input type="file" name="images[]" class="form-control required" required accept=".jpeg, .jpg, .png" multiple>

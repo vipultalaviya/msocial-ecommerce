@@ -52,6 +52,7 @@ class ProductVariationController extends Controller
             'price' => 'required|numeric|min:1',
             'qty' => 'required|numeric|min:1',
             'images' => 'required|array|min:1',
+            'discount' => 'nullable|numeric',
         ]);
         $images = [];
         for ($j = 0; $j < count($request->file('images')); $j++) {
@@ -70,6 +71,7 @@ class ProductVariationController extends Controller
                 'purchase_price' => $request->get('purchase_price'),
                 'price' => $request->get('price'),
                 'qty' => $request->get('qty'),
+                'discount' => $request->get('discount'),
             ]);
         }
 
@@ -106,6 +108,7 @@ class ProductVariationController extends Controller
             'price' => 'required|numeric|min:1',
             'qty' => 'required|numeric|min:0',
             'images' => 'nullable|array|min:1',
+            'discount' => 'nullable|numeric',
         ]);
         $product = Product::find($request->get('productId'));
         if($request->file('images')) {
@@ -132,6 +135,7 @@ class ProductVariationController extends Controller
         $variation->purchase_price = $request->get('purchase_price');
         $variation->price = $request->get('price');
         $variation->qty = $request->get('qty');
+        $variation->discount = $request->get('discount');
         $variation->save();
 
         return redirect(route('admin.product.variationEdit', ['id' => $variation->id]))->with('success','Product Variation has been Updated successfully.');

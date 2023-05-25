@@ -18,6 +18,7 @@
                     <th>Purchase Price</th>
                     <th>Selling Price</th>
                     <th>Qty</th>
+                    <th>Discount(%)</th>
                     <th class="text-center">Actions</th>
                 </tr>
                 </thead>
@@ -31,6 +32,7 @@
                             <td>{{ $variation->purchase_price }}</td>
                             <td>{{ $variation->price }}</td>
                             <td>{{ $variation->qty }}</td>
+                            <td>{{ $variation->discount }}</td>
                             <td class="text-center">
                                 <a href="{{ route('admin.product.variationEdit',$variation->id) }}" title="Edit"><i class="bx bx-pencil"></i></a>
                             </td>

@@ -20,7 +20,8 @@ return new class extends Migration
             $table->text('images')->nullable();
             $table->integer('purchase_price')->unsigned()->default(0)->comment("In Paisa, Purchase price");
             $table->integer('price')->unsigned()->default(0)->comment("In Paisa, Selling Price");
-            $table->integer('qty');
+            $table->integer('discount')->unsigned()->default(0)->comment("percentage");
+            $table->integer('qty')->default(0);
             $table->timestamps();
             $table->softDeletes();
             $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
