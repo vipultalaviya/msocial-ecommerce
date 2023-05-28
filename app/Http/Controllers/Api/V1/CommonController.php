@@ -90,7 +90,8 @@ class CommonController extends Controller
 
     public function products(Request $request)
     {
-        $variations = Variation::with(['product.category.parent'])->latest()->groupBy('color_id')->groupBy('product_id');
+        // $variations = Variation::with(['product.category.parent'])->latest()->groupBy('color_id')->groupBy('product_id');
+        $variations = Variation::with(['product.category.parent']);
 
         if($request->get('sizes')) {
             $variations = $variations->whereIn('size_id', explode(',', $request->get('sizes')));
@@ -108,7 +109,7 @@ class CommonController extends Controller
             $variations = $variations->where('price', '>=', $from)->where('price', '<=', $to);
         }
 
-        $variations = $variations->where('qty', '>', 0)->get()->map(function (Variation $variation) {
+        $variations = $variations->where('qty', '>', 0)->orderBy('id', 'desc')->get()->map(function (Variation $variation) {
             $discount = $variation->discount*$variation->price/100;
             $imageData = ($variation->images) ? explode(',', $variation->images) : [];
             $images = [];
@@ -155,7 +156,7 @@ class CommonController extends Controller
             ], Helper::ERROR_CODE);
         }
 
-        if(!$variation = Variation::with(['product.category.parent'])->where('color_id', $request->get('colorId'))->where('size_id', $request->get('sizeId'))->where('product_id', $request->get('productId'))->where('id', $request->get('variationId'))->first()) {
+        if(!$variation = Variation::with(['product.category.parent', 'size', 'color'])->where('color_id', $request->get('colorId'))->where('size_id', $request->get('sizeId'))->where('product_id', $request->get('productId'))->where('id', $request->get('variationId'))->first()) {
             return response()->json([
                 'status' => Helper::ERROR_CODE,
                 'message' => "Invalid selected product",
@@ -183,6 +184,8 @@ class CommonController extends Controller
                     'name' => $variation->product->name,
                     'description' => $variation->product->description,
                     'categoryName' => $variation->product->category->name,
+                    'sizeName' => $variation->size->name,
+                    'colorName' => $variation->color->name,
                     'price' => $variation->price,
                     'qty' => $variation->qty,
                     'discount' => $discount,

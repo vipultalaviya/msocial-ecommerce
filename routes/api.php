@@ -40,6 +40,11 @@ Route::group(['namespace' => 'Api\V1','prefix' => 'v1'], function () {
         Route::post('address/delete', 'UserController@deleteAddress');
         Route::post('address/default', 'UserController@selectDefaultAddress');
 
+        Route::get('carts', 'CartController@carts');
+        Route::get('cart-count', 'CartController@cartCount');
+        Route::post('cartAddOrUpdate', 'CartController@cartAddOrUpdate');
+        Route::post('cart-delete', 'CartController@delete');
+
 	});
 
 });
