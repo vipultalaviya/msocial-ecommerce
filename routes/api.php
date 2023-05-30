@@ -45,6 +45,12 @@ Route::group(['namespace' => 'Api\V1','prefix' => 'v1'], function () {
         Route::post('cartAddOrUpdate', 'CartController@cartAddOrUpdate');
         Route::post('cart-delete', 'CartController@delete');
 
+        Route::post('promotion-apply', 'OrderController@promotionApply');
+        Route::get('order-checkout', 'OrderController@orderCheckout');
+        Route::post('order-place', 'OrderController@orderPlace');
+        Route::get('orders', 'OrderController@orders');
+        Route::post('order-detail', 'OrderController@orderDetail');
+
 	});
 
 });

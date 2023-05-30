@@ -68,6 +68,18 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'control-panel', 'as' => 'admi
 
         Route::get('users','DashboardController@users')->name('users');
         
+        // Offer Controller
+        Route::get('offers', 'OfferController@index')->name('offers');
+        Route::get('offers/add', 'OfferController@add')->name('offer.add');
+        Route::post('offers/create', 'OfferController@create')->name('offer.create');
+        Route::get('offers/{id}/edit', 'OfferController@edit')->name('offer.edit');
+        Route::post('offers/{id}/update', 'OfferController@update')->name('offer.update');
+        Route::get('offers/{id}/delete', 'OfferController@delete')->name('offer.delete');
+
+        Route::get('orders','DashboardController@orders')->name('orders');
+        Route::get('orders/{id}/detail','DashboardController@orderDetail')->name('orderDetail');
+        Route::post('orders/{id}/statusChange', 'DashboardController@statusChange')->name('statusChange');
+
     });
 });
 Route::group(['namespace' => 'Admin', 'as' => 'api.'], function () {

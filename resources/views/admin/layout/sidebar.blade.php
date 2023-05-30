@@ -176,5 +176,31 @@
             </ul>
         </li>
 
+        <li class="menu-item {{ (request()->is('control-panel/offers') || request()->is('control-panel/offers/add')  ) ? 'open' : '' }}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class='menu-icon tf-icons bx bx-gift' ></i> <div data-i18n="Layouts">Offer</div>
+            </a>
+
+            <ul class="menu-sub">
+                <li class="menu-item {{ (request()->is('control-panel/offers')) ? 'open' : '' }}">
+                    <a href="{{ route('admin.offers') }}" class="menu-link">
+                        <div data-i18n="Without menu">View All</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ (request()->is('control-panel/offers/add')) ? 'open' : '' }}">
+                    <a href="{{ route('admin.offer.add') }}" class="menu-link">
+                        <div data-i18n="Without navbar">Add New</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <li class="menu-item {{ (request()->is('control-panel/orders') || request()->is('/')) ? 'open' : '' }}">
+            <a href="{{ route('admin.orders') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-list-ul"></i>
+                <div data-i18n="orders">Orders</div>
+            </a>
+        </li>
+
     </ul>
 </aside>

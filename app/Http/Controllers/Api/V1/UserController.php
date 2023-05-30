@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use DB;
 use Validator;
+use Exception;
 use App\Models\User;
 use App\Models\Address;
 use App\Library\Helper;
